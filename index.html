@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RamaScan" />
+    <meta name="description" content="Blockchain Developer Toolkit for Ramestta Network - Create tokens, manage wallets, and more" />
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <title>RamaScan Tools - Ramestta Developer Toolkit</title>
+    <script type="module" crossorigin src="/assets/index-DghIks0A.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CN6xCKbH.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Clear old service workers so users always receive the latest deployed app -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.getRegistrations()
+            .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+            .then(() => caches?.keys?.())
+            .then((cacheNames) => Promise.all((cacheNames || []).map((cacheName) => caches.delete(cacheName))))
+            .catch((error) => console.log('SW cleanup failed:', error));
+        });
+      }
+    </script>
+  </body>
+</html>
